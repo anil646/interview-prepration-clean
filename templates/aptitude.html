@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepMate — Aptitude Test</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+<div class="blob1"></div>
+<div class="blob2"></div>
+<div class="container">
+
+  <nav>
+    <div class="logo"><div class="logo-dot">PM</div>PrepMate</div>
+        <ul class="nav-links">
+      <li><a href="/" >Home</a></li>
+      <li><a href="/aptitude" class="active">Aptitude</a></li>
+      <li><a href="/" >Technical</a></li>
+      <li><a href="/hr-round" >HR Round</a></li>
+      <li><a href="/result" >Results</a></li>
+    </ul>
+  </nav>
+
+  <!-- ── SETUP SCREEN ── -->
+  <div id="screen-setup">
+    <div class="apt-hero">
+      <div>
+        <div class="hero-tag" style="background:rgba(0,212,170,0.1);border-color:rgba(0,212,170,0.3);color:#00D4AA">
+          <span class="tag-dot" style="background:#00D4AA"></span>MCQ · Timed · AI Generated
+        </div>
+        <h1 class="hero-title">Crack your<br>
+          <span style="background:linear-gradient(135deg,#00D4AA,#7C6FFF);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">aptitude test</span><br>with practice.
+        </h1>
+        <p class="hero-desc">AI generates fresh MCQ questions every session — Quantitative, Logical Reasoning, and Verbal Ability. Timed just like real company tests.</p>
+
+        <div class="apt-topics">
+          <div class="apt-topic-card">
+            <div class="apt-topic-icon">🔢</div>
+            <div>
+              <div class="apt-topic-name">Quantitative Aptitude</div>
+              <div class="apt-topic-desc">Speed-Time, Profit-Loss, Percentages, Ratios, Interest, Work & Time</div>
+            </div>
+          </div>
+          <div class="apt-topic-card">
+            <div class="apt-topic-icon">🧠</div>
+            <div>
+              <div class="apt-topic-name">Logical Reasoning</div>
+              <div class="apt-topic-desc">Number Series, Coding-Decoding, Syllogisms, Blood Relations, Directions</div>
+            </div>
+          </div>
+          <div class="apt-topic-card">
+            <div class="apt-topic-icon">📝</div>
+            <div>
+              <div class="apt-topic-name">Verbal Ability</div>
+              <div class="apt-topic-desc">Synonyms, Antonyms, Fill in the Blanks, Sentence Correction</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-panel">
+        <div class="apt-setup-title">Configure your test</div>
+
+        <div class="settings-row" style="display:grid">
+          <div class="setting-group">
+            <label class="field-label">Number of questions</label>
+            <select id="q-count" class="setting-select">
+              <option value="10">10 questions — Quick</option>
+              <option value="20" selected>20 questions — Standard</option>
+              <option value="30">30 questions — Full test</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label class="field-label">Difficulty</label>
+            <select id="apt-difficulty" class="setting-select">
+              <option value="easy">Easy — Foundation level</option>
+              <option value="medium" selected>Medium — Campus level</option>
+              <option value="hard">Hard — Product company level</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label class="field-label">Time per question</label>
+            <select id="time-per-q" class="setting-select">
+              <option value="60">60 seconds</option>
+              <option value="90" selected>90 seconds</option>
+              <option value="120">120 seconds</option>
+              <option value="0">No timer</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label class="field-label">Topic mix</label>
+            <select id="topic-mix" class="setting-select">
+              <option value="all" selected>All topics mixed</option>
+              <option value="quant">Quantitative only</option>
+              <option value="logical">Logical Reasoning only</option>
+              <option value="verbal">Verbal Ability only</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="start-btn" id="apt-start-btn" onclick="startAptitude()"
+          style="background:linear-gradient(135deg,#00D4AA,#7C6FFF);margin-top:8px">
+          <span id="apt-start-text">Generate & start test</span>
+        </button>
+
+        <div class="status-box" id="apt-status" style="display:none">
+          <div class="status-spinner"></div>
+          <span id="apt-status-text">AI is generating your questions...</span>
+        </div>
+
+        <div class="apt-info-row">
+          <div class="apt-info-item"><span class="apt-info-icon">✅</span>Fresh questions every session</div>
+          <div class="apt-info-item"><span class="apt-info-icon">⏱️</span>Timer per question</div>
+          <div class="apt-info-item"><span class="apt-info-icon">📊</span>Detailed score report</div>
+          <div class="apt-info-item"><span class="apt-info-icon">💡</span>Solution after each answer</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ── TEST SCREEN ── -->
+  <div id="screen-test" style="display:none">
+
+    <div class="apt-hud">
+      <div class="hud-pill">Q <b id="apt-q-num">—</b></div>
+      <div class="hud-pill topic-pill" id="apt-topic-pill">—</div>
+      <div class="hud-pill">Score <b id="apt-score">0</b></div>
+      <div class="apt-timer-wrap">
+        <div class="apt-timer" id="apt-timer">90</div>
+        <div class="apt-timer-label">sec</div>
+      </div>
+    </div>
+    <div class="global-pbar"><div class="global-pbar-fill" id="apt-pbar" style="width:0%"></div></div>
+
+    <div class="q-card">
+      <div class="q-meta">
+        <span class="apt-topic-badge" id="apt-topic-badge">—</span>
+        <span class="badge-diff" id="apt-diff-badge">—</span>
+        <span class="q-counter" id="apt-counter">Question 1 of 20</span>
+      </div>
+      <div class="q-text" id="apt-question">Loading...</div>
+      <div class="mcq-options" id="mcq-options"></div>
+      <div class="apt-solution" id="apt-solution" style="display:none">
+        <div class="apt-solution-head" id="apt-solution-head">—</div>
+        <div class="apt-solution-text" id="apt-solution-text">—</div>
+      </div>
+      <div class="apt-action-row">
+        <button class="skip-btn" id="apt-skip-btn" onclick="skipAptQuestion()">Skip →</button>
+        <button class="next-btn" id="apt-next-btn" onclick="nextAptQuestion()" style="display:none">Next →</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- ── RESULTS SCREEN ── -->
+  <div id="screen-results" style="display:none">
+
+    <div class="results-header">
+      <div>
+        <div class="section-label">Test complete</div>
+        <h1 class="results-title">Aptitude test results</h1>
+        <div class="results-date" id="apt-result-date">—</div>
+      </div>
+      <button class="retake-btn" onclick="resetAptitude()">Retake test ↺</button>
+    </div>
+
+    <div class="summary-grid">
+      <div class="summary-card">
+        <div class="summary-label">Total score</div>
+        <div class="summary-val" id="apt-total-score">—</div>
+        <div class="summary-sub" id="apt-score-sub">—</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Correct</div>
+        <div class="summary-val" style="color:#00D4AA" id="apt-correct">—</div>
+        <div class="summary-sub">answers</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Wrong</div>
+        <div class="summary-val" style="color:#FF5F5B" id="apt-wrong">—</div>
+        <div class="summary-sub">answers</div>
+      </div>
+      <div class="summary-card">
+        <div class="summary-label">Skipped</div>
+        <div class="summary-val" id="apt-skipped-count">—</div>
+        <div class="summary-sub">questions</div>
+      </div>
+    </div>
+
+    <div class="results-card">
+      <div class="rc-title">Topic-wise performance</div>
+      <div id="apt-topic-breakdown"></div>
+    </div>
+
+    <div class="results-card">
+      <div class="rc-title">Question review</div>
+      <div id="apt-q-review"></div>
+    </div>
+
+  </div>
+
+</div>
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

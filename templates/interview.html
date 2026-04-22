@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepMate — Technical Interview</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="container">
+
+    <nav>
+      <div class="logo">
+        <div class="logo-dot">PM</div>PrepMate
+      </div>
+      <div class="interview-hud">
+        <div class="hud-pill">Q <b id="hud-q-num">—</b></div>
+        <div class="hud-pill">Skill <b id="hud-skill">—</b></div>
+        <div class="hud-pill">Avg <b id="hud-avg">—</b></div>
+      </div>
+    </nav>
+
+    <div class="global-pbar">
+      <div class="global-pbar-fill" id="global-pbar-fill" style="width:0%"></div>
+    </div>
+
+    <section class="interview-section">
+
+      <div class="q-card" id="q-card">
+        <div class="q-meta">
+          <span class="badge-skill" id="badge-skill">—</span>
+          <span class="badge-diff" id="badge-diff">—</span>
+          <span class="badge-round">💻 Technical</span>
+          <span class="q-counter" id="q-counter">Loading...</span>
+        </div>
+        <div class="q-text" id="q-text">Loading your question...</div>
+        <div class="q-hint" id="q-hint" style="display:none"></div>
+
+        <!-- Answer area with voice button -->
+        <div class="answer-wrap">
+          <textarea id="answer-box" class="answer-textarea"
+            placeholder="Type your answer here — or use the mic button to speak..."
+            oninput="updateCharCount()"></textarea>
+          <button class="voice-btn" id="voice-btn" onclick="toggleVoice()" title="Speak your answer">
+            <span id="voice-icon">🎤</span>
+          </button>
+        </div>
+
+        <div class="voice-status" id="voice-status" style="display:none">
+          <div class="voice-wave"></div>
+          <span>Listening... speak clearly</span>
+          <button onclick="stopVoice()" class="stop-voice-btn">Stop</button>
+        </div>
+
+        <div class="char-row">
+          <span id="char-count">0 characters</span>
+          <button class="hint-toggle" id="hint-btn" onclick="toggleHint()">Show hint</button>
+        </div>
+        <div class="action-row">
+          <button class="skip-btn" onclick="skipQuestion()">Skip →</button>
+          <button class="submit-btn" id="submit-btn" onclick="submitAnswer()">Submit answer</button>
+        </div>
+      </div>
+
+      <div class="eval-card" id="eval-card" style="display:none">
+        <div class="eval-loading" id="eval-loading">
+          <div class="eval-spinner"></div>
+          <span>AI is evaluating your answer...</span>
+        </div>
+        <div class="eval-result" id="eval-result" style="display:none">
+          <div class="score-row">
+            <div class="score-circle" id="score-circle">—</div>
+            <div class="score-meta">
+              <div class="score-verdict" id="score-verdict">—</div>
+              <div class="score-skill" id="score-skill-label">—</div>
+            </div>
+          </div>
+          <div class="eval-section">
+            <div class="eval-section-head good">What you did well</div>
+            <div class="eval-body" id="eval-strengths">—</div>
+          </div>
+          <div class="eval-section">
+            <div class="eval-section-head improve">What to improve</div>
+            <div class="eval-body" id="eval-improve">—</div>
+          </div>
+          <div class="eval-section">
+            <div class="eval-section-head followup">Follow-up question</div>
+            <div class="eval-body followup-text" id="eval-followup">—</div>
+          </div>
+          <div class="eval-section" id="model-answer-section">
+            <div class="eval-section-head model">Ideal answer</div>
+            <div class="eval-body" id="eval-model-answer">—</div>
+          </div>
+          <button class="next-btn" id="next-btn" onclick="nextQuestion()">Next question →</button>
+        </div>
+      </div>
+
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

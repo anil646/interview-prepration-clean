@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepMate — Results</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="container">
+
+    <nav>
+      <div class="logo">
+        <div class="logo-dot">PM</div>PrepMate
+      </div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/aptitude">Aptitude</a></li>
+        <li><a href="/">Technical</a></li>
+        <li><a href="/hr-round">HR Round</a></li>
+        <li><a href="/result" class="active">Results</a></li>
+      </ul>
+    </nav>
+
+    <section class="results-section">
+
+      <div class="empty-state" id="empty-state" style="display:none">
+        <div class="empty-icon">📋</div>
+        <div class="empty-title">No results yet</div>
+        <div class="empty-desc">Complete an interview session first.</div>
+        <a href="/" class="go-home-btn">Start interview →</a>
+      </div>
+
+      <div id="results-content" style="display:none">
+
+        <div class="results-header">
+          <div>
+            <div class="section-label">Session complete</div>
+            <h1 class="results-title" id="results-title">Your interview results</h1>
+            <div class="results-date" id="results-date">—</div>
+          </div>
+          <button class="retake-btn" onclick="window.location.href='/'">Try again →</button>
+        </div>
+
+        <div class="summary-grid">
+          <div class="summary-card">
+            <div class="summary-label">Overall score</div>
+            <div class="summary-val" id="overall-score">—</div>
+            <div class="summary-sub">out of 10</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Questions answered</div>
+            <div class="summary-val" id="q-answered">—</div>
+            <div class="summary-sub" id="q-total-sub">—</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Best skill</div>
+            <div class="summary-val skill-val" id="best-skill">—</div>
+            <div class="summary-sub" id="best-skill-score">—</div>
+          </div>
+          <div class="summary-card">
+            <div class="summary-label">Needs work</div>
+            <div class="summary-val skill-val weak" id="weak-skill">—</div>
+            <div class="summary-sub" id="weak-skill-score">—</div>
+          </div>
+        </div>
+
+        <!-- Technical results -->
+        <div id="tech-results-section">
+          <div class="results-card">
+            <div class="rc-title">💻 Technical — Skill-wise performance</div>
+            <div class="skill-breakdown" id="skill-breakdown"></div>
+          </div>
+        </div>
+
+        <!-- HR results -->
+        <div id="hr-results-section" style="display:none">
+          <div class="results-card">
+            <div class="rc-title">👔 HR Round — Category performance</div>
+            <div class="skill-breakdown" id="hr-breakdown"></div>
+          </div>
+        </div>
+
+        <!-- AI study plan -->
+        <div class="results-card">
+          <div class="rc-title">🎯 AI improvement plan</div>
+          <div class="overall-feedback" id="overall-feedback" style="display:none"></div>
+          <div class="suggestions-list" id="suggestions-list"></div>
+        </div>
+
+        <!-- Q review -->
+        <div class="results-card" id="tech-review-card">
+          <div class="rc-title">💻 Technical — Question review</div>
+          <div class="q-review-list" id="q-review-list"></div>
+        </div>
+
+        <div class="results-card" id="hr-review-card" style="display:none">
+          <div class="rc-title">👔 HR Round — Answer review</div>
+          <div class="q-review-list" id="hr-review-list"></div>
+        </div>
+
+      </div>
+    </section>
+  </div>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

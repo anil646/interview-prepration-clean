@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepMate — HR Round</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="container">
+
+    <nav>
+      <div class="logo">
+        <div class="logo-dot">PM</div>PrepMate
+      </div>
+      <ul class="nav-links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/aptitude">Aptitude</a></li>
+        <li><a href="/">Technical</a></li>
+        <li><a href="/hr-round" class="active">HR Round</a></li>
+        <li><a href="/result">Results</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-tag" style="border-color:rgba(255,107,157,0.3);background:rgba(255,107,157,0.1);color:#FF6B9D">
+          <span class="tag-dot" style="background:#FF6B9D"></span>Behavioral · HR Interview
+        </div>
+        <h1 class="hero-title">Ace your<br><span
+            style="background:linear-gradient(135deg,#FF6B9D,#FFB347);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text">HR
+            round</span><br>with confidence.</h1>
+        <p class="hero-desc">Upload your resume — AI reads your background and generates realistic HR behavioral
+          questions tailored to your profile.</p>
+
+        <div class="hero-steps">
+          <div class="step-pill"><span class="step-n"
+              style="background:rgba(255,107,157,0.2);color:#FF6B9D">1</span>Upload resume</div>
+          <div class="step-arrow">→</div>
+          <div class="step-pill"><span class="step-n" style="background:rgba(255,107,157,0.2);color:#FF6B9D">2</span>AI
+            builds questions</div>
+          <div class="step-arrow">→</div>
+          <div class="step-pill"><span class="step-n"
+              style="background:rgba(255,107,157,0.2);color:#FF6B9D">3</span>Speak or type</div>
+          <div class="step-arrow">→</div>
+          <div class="step-pill"><span class="step-n" style="background:rgba(255,107,157,0.2);color:#FF6B9D">4</span>Get
+            HR feedback</div>
+        </div>
+
+        <!-- HR Features -->
+        <div style="margin-top:28px;display:flex;flex-direction:column;gap:12px">
+          <div class="hr-feat-row">
+            <span class="hr-feat-icon-sm">💼</span>
+            <div>
+              <div class="hr-feat-title">Role-based questions</div>
+              <div class="hr-feat-sub">Tailored to your job role and experience level</div>
+            </div>
+          </div>
+          <div class="hr-feat-row">
+            <span class="hr-feat-icon-sm">⭐</span>
+            <div>
+              <div class="hr-feat-title">STAR method feedback</div>
+              <div class="hr-feat-sub">AI checks if your answer follows Situation, Task, Action, Result</div>
+            </div>
+          </div>
+          <div class="hr-feat-row">
+            <span class="hr-feat-icon-sm">🎤</span>
+            <div>
+              <div class="hr-feat-title">Voice answers supported</div>
+              <div class="hr-feat-sub">Speak your answer just like a real interview</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STAR Tips box -->
+        <div class="star-tip-box">
+          <div class="star-tip-title">STAR Method</div>
+          <div class="star-rows">
+            <div class="star-row"><span class="star-letter">S</span>
+              <div><b>Situation</b> — Set the context</div>
+            </div>
+            <div class="star-row"><span class="star-letter">T</span>
+              <div><b>Task</b> — What was your responsibility</div>
+            </div>
+            <div class="star-row"><span class="star-letter">A</span>
+              <div><b>Action</b> — What you specifically did</div>
+            </div>
+            <div class="star-row"><span class="star-letter">R</span>
+              <div><b>Result</b> — What was the outcome</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-panel">
+
+        <!-- Upload -->
+        <label class="field-label">Your Resume (PDF)</label>
+        <div class="upload-area" id="upload-area" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" accept=".pdf" style="display:none" onchange="handleFile(event)">
+          <div class="upload-icon">&#128196;</div>
+          <div class="upload-text" id="upload-text">Drop your PDF here or click to browse</div>
+          <div class="upload-sub" id="upload-sub">AI reads your role & experience for HR questions</div>
+        </div>
+
+        <!-- Detected Info -->
+        <div class="skills-preview" id="skills-preview" style="display:none">
+          <div class="skills-label">Detected from resume</div>
+          <div class="skills-chips" id="skills-chips"></div>
+        </div>
+
+        <!-- Settings -->
+        <div class="settings-row" id="settings-row" style="display:none">
+          <div class="setting-group">
+            <label class="field-label">Number of questions</label>
+            <select id="hr-q-count" class="setting-select">
+              <option value="3">3 questions — Quick</option>
+              <option value="5" selected>5 questions — Standard</option>
+              <option value="8">8 questions — Full round</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label class="field-label">Focus area</label>
+            <select id="hr-focus" class="setting-select">
+              <option value="general" selected>General HR</option>
+              <option value="behavioral">Behavioral (STAR)</option>
+              <option value="leadership">Leadership & teamwork</option>
+              <option value="freshers">Freshers / Entry level</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Start -->
+        <button class="start-btn" id="start-btn" onclick="startHRInterview()" disabled
+          style="background:linear-gradient(135deg,#FF6B9D,#FFB347)">
+          <span id="start-btn-text">Upload resume to begin HR round</span>
+        </button>
+
+        <div class="status-box" id="status-box" style="display:none">
+          <div class="status-spinner"></div>
+          <span id="status-text">Processing...</span>
+        </div>
+
+        <!-- Quick tips -->
+        <div class="hr-tips-box">
+          <div class="hr-tips-head">Quick tips</div>
+          <div class="hr-tip">Be specific — avoid vague answers</div>
+          <div class="hr-tip">Use real examples from your experience</div>
+          <div class="hr-tip">Keep answers focused — 1 to 2 minutes</div>
+          <div class="hr-tip">Relate answers to the role you want</div>
+        </div>
+
+      </div>
+    </section>
+
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>

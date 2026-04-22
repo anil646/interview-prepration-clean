@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PrepMate — AI Interview Prep</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+  <div class="blob1"></div>
+  <div class="blob2"></div>
+  <div class="container">
+
+    <nav>
+      <div class="logo">
+        <div class="logo-dot">PM</div>PrepMate
+      </div>
+      <ul class="nav-links">
+        <li><a href="/" class="active">Home</a></li>
+        <li><a href="/aptitude">Aptitude</a></li>
+        <li><a href="/">Technical</a></li>
+        <li><a href="/hr-round">HR Round</a></li>
+        <li><a href="/result">Results</a></li>
+      </ul>
+    </nav>
+
+    {% if error %}<div class="alert-box">{{ error }}</div>{% endif %}
+
+    <section class="hero">
+      <div class="hero-left">
+        <div class="hero-tag"><span class="tag-dot"></span>Resume-Powered · AI Interview</div>
+        <h1 class="hero-title">Interview prep<br><span class="grad">built around</span><br>your skills.</h1>
+        <p class="hero-desc">Upload your resume — AI reads your skills and generates questions tailored to what you
+          actually know. Voice answers supported.</p>
+        <div class="hero-steps">
+          <div class="step-pill"><span class="step-n">1</span>Upload resume</div>
+          <div class="step-arrow">→</div>
+          <div class="step-pill"><span class="step-n">2</span>AI reads skills</div>
+          <div class="step-arrow">→</div>
+          <div class="step-pill"><span class="step-n">3</span>Answer questions</div>
+          <div class="step-arrow">→</div>
+          <div class="step-pill"><span class="step-n">4</span>Get scored</div>
+        </div>
+
+        <!-- Round selector -->
+        <div class="round-cards">
+          <div class="round-card apt-card" id="card-apt" onclick="goToAptitude()">
+            <div class="round-icon">🧮</div>
+            <div class="round-title">Aptitude Test</div>
+            <div class="round-desc">MCQ test — Quantitative, Logical Reasoning & Verbal Ability</div>
+            <div class="apt-badge">No resume needed</div>
+          </div>
+          <div class="round-card active" id="card-tech" onclick="selectRound('tech')">
+            <div class="round-icon">💻</div>
+            <div class="round-title">Technical Round</div>
+            <div class="round-desc">Skill-based coding & CS questions from your resume</div>
+          </div>
+          <div class="round-card" id="card-hr" onclick="selectRound('hr')">
+            <div class="round-icon">👔</div>
+            <div class="round-title">HR Round</div>
+            <div class="round-desc">Behavioral questions — Tell me about yourself, strengths, etc.</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="upload-panel">
+        <!-- Candidate name preview -->
+        <div class="candidate-preview" id="candidate-preview" style="display:none">
+          <div class="candidate-avatar" id="candidate-avatar">?</div>
+          <div>
+            <div class="candidate-name" id="candidate-name">—</div>
+            <div class="candidate-role" id="candidate-role">—</div>
+          </div>
+        </div>
+
+        <label class="field-label">Your Resume (PDF)</label>
+        <div class="upload-area" id="upload-area" onclick="document.getElementById('file-input').click()">
+          <input type="file" id="file-input" accept=".pdf" style="display:none" onchange="handleFile(event)">
+          <div class="upload-icon">📄</div>
+          <div class="upload-text" id="upload-text">Drop your PDF here or click to browse</div>
+          <div class="upload-sub" id="upload-sub">Supports PDF up to 10MB</div>
+        </div>
+
+        <div class="skills-preview" id="skills-preview" style="display:none">
+          <div class="skills-label">Skills detected from your resume</div>
+          <div class="skills-chips" id="skills-chips"></div>
+        </div>
+
+        <!-- Tech settings -->
+        <div class="settings-row" id="settings-tech" style="display:none">
+          <div class="setting-group">
+            <label class="field-label">Questions per skill</label>
+            <select id="q-per-skill" class="setting-select">
+              <option value="1">1 question</option>
+              <option value="2" selected>2 questions</option>
+              <option value="3">3 questions</option>
+            </select>
+          </div>
+          <div class="setting-group">
+            <label class="field-label">Difficulty</label>
+            <select id="difficulty" class="setting-select">
+              <option value="easy">Easy</option>
+              <option value="medium" selected>Medium</option>
+              <option value="hard">Hard</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- HR settings -->
+        <div class="settings-row" id="settings-hr" style="display:none">
+          <div class="setting-group" style="grid-column:1/-1">
+            <label class="field-label">Target company (optional)</label>
+            <input type="text" id="hr-company" class="setting-input" placeholder="e.g. Google, TCS, Infosys...">
+          </div>
+        </div>
+
+        <button class="start-btn" id="start-btn" onclick="startSession()" disabled>
+          <span id="start-btn-text">Upload resume to begin</span>
+        </button>
+
+        <div class="status-box" id="status-box" style="display:none">
+          <div class="status-spinner"></div>
+          <span id="status-text">Processing...</span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+  <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+
+</html>
